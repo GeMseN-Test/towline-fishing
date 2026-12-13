@@ -61,6 +61,10 @@ function canvasPos(event) {
 canvas.addEventListener('pointerdown', event => {
   const p = canvasPos(event), now = performance.now() / 1000;
   if (state.phase === 'aim' && p.y > 120) {
+    if (Math.hypot(p.x - state.boat.x, p.y - state.boat.y) < 130) {
+      state.message = 'Too close to the hull — cast further out';
+      return;
+    }
     state.cast = makeCast(p.x, p.y, now);
     state.phase = 'wait'; state.message = 'Watch the bobber…';
     sfx.cast();
@@ -108,13 +112,14 @@ window.addEventListener('keyup', event => {
 let last = performance.now() / 1000;
 function tick() {
   const now = performance.now() / 1000;
-  const dt = Math.min(.05, now - last); last = now;
+  const rawDt = now - last;
+  const dt = Math.min(.05, rawDt); last = now;
   if (!state.frozen) {
     if (['aim', 'wait', 'fight', 'landed'].includes(state.phase)) {
-      state.dayTimer -= dt;
+      state.dayTimer -= rawDt;
       if (state.dayTimer <= 0) endDay();
     }
-    steerBoat(state.boat, keys, state.owned.has('paddle') ? 260 : 140, dt);
+    steerBoat(state.boat, keys, state.owned.has('paddle') ? 280 : 140, dt);
     driftBoat(state.boat, state.zone.current, dt, now);
     const bump = hitObstacle(state.zone, state.boat.x, state.boat.y);
     if (bump && state.phase === 'fight') {

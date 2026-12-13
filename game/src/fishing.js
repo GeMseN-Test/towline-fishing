@@ -63,7 +63,8 @@ export function fightTick(state, dt, now) {
   state.fightDist = Math.hypot(f.x - boat.x, f.y - boat.y);
   state.inCalm = calm;
   if (f.tension >= 100) return 'snapped';
-  if ((f.stamina <= 0 && state.fightDist < 150) || state.fightDist < 52) return 'landed';
+  if ((f.stamina <= 0 && state.fightDist < 150) ||
+      (state.fightDist < 52 && f.stamina < f.maxStamina * .4)) return 'landed';
   return 'fighting';
 }
 
