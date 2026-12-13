@@ -1,0 +1,6 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #0b2e3a; }
+body { display: grid; place-items: center; font-family: Georgia, 'Times New Roman', serif; }
+#stage { width: min(1280px, 100vw); }
+#lake { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 18px 60px rgba(0,0,0,.45); cursor: crosshair; }
+#hint { color: #cfe8dd; text-align: center; margin: 8px 0 14px; font-size: 15px; letter-spacing: .02em; }
